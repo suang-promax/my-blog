@@ -41,8 +41,8 @@ export default defineConfig({
     ],
 
     footer: {
-      message: 'Powered by VitePress',
-      copyright: 'Copyright © 2025 孙宇昂',
+      message: '🌸 Powered by VitePress & Love',
+      copyright: 'Copyright © 2025 孙宇昂 | 二次元最高！✨',
     },
 
     search: {

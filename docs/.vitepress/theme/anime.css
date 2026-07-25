@@ -1,0 +1,370 @@
+/* ========================================
+   🌸 二次元主题 — Sakura Security Blog 🌸
+   ======================================== */
+
+/* ---------- CSS 变量（粉紫配色） ---------- */
+:root {
+  --vp-c-brand: #e8457a;
+  --vp-c-brand-light: #f06292;
+  --vp-c-brand-lighter: #f8a4c8;
+  --vp-c-brand-dark: #c0366a;
+  --vp-c-brand-darker: #9c2b55;
+  --vp-c-brand-dimm: rgba(232, 69, 122, 0.12);
+
+  --vp-c-accent: #7c3aed;
+  --vp-c-accent-light: #a78bfa;
+
+  --vp-font-family-base: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --vp-font-family-mono: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-border: rgba(232, 69, 122, 0.18);
+  --card-shadow: 0 4px 24px rgba(232, 69, 122, 0.10);
+  --card-hover-shadow: 0 8px 36px rgba(232, 69, 122, 0.18);
+
+  --vp-c-bg: #fef5f9;
+  --vp-c-bg-soft: #fdf0f5;
+  --vp-c-bg-alt: #fce4ec;
+}
+
+.dark {
+  --vp-c-brand: #ff7eb3;
+  --vp-c-brand-light: #ff9ec6;
+  --vp-c-brand-dark: #e8457a;
+  --vp-c-bg: #1a0a14;
+  --vp-c-bg-soft: #1f0f1a;
+  --vp-c-bg-alt: #25111f;
+
+  --card-bg: rgba(30, 15, 25, 0.82);
+  --card-border: rgba(255, 126, 179, 0.22);
+  --card-shadow: 0 4px 24px rgba(255, 126, 179, 0.08);
+  --card-hover-shadow: 0 8px 36px rgba(255, 126, 179, 0.16);
+}
+
+/* ---------- 全局 ---------- */
+body {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(232, 69, 122, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
+    var(--vp-c-bg);
+}
+
+/* ---------- 导航栏 ---------- */
+.VPNav {
+  backdrop-filter: blur(12px) saturate(140%);
+  background: rgba(254, 245, 249, 0.78) !important;
+  border-bottom: 1px solid rgba(232, 69, 122, 0.15);
+}
+
+.dark .VPNav {
+  background: rgba(26, 10, 20, 0.78) !important;
+  border-bottom: 1px solid rgba(255, 126, 179, 0.18);
+}
+
+.VPNav .title {
+  background: linear-gradient(135deg, #e8457a, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800 !important;
+}
+
+/* ---------- 侧边栏 ---------- */
+.VPSidebar {
+  backdrop-filter: blur(8px);
+  background: rgba(254, 245, 249, 0.55) !important;
+}
+
+.dark .VPSidebar {
+  background: rgba(26, 10, 20, 0.55) !important;
+}
+
+.VPSidebar .is-active > .item .link > .text {
+  background: linear-gradient(135deg, #e8457a, #c0366a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+/* ---------- 链接 ---------- */
+.vp-doc a {
+  color: var(--vp-c-brand);
+  text-decoration: none;
+  background: linear-gradient(to right, var(--vp-c-brand), var(--vp-c-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: opacity 0.3s;
+}
+
+.vp-doc a:hover {
+  opacity: 0.75;
+}
+
+/* ---------- 按钮 ---------- */
+.VPButton.brand {
+  background: linear-gradient(135deg, #e8457a 0%, #7c3aed 100%) !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0 28px !important;
+  box-shadow: 0 4px 20px rgba(232, 69, 122, 0.35);
+  transition: all 0.3s ease !important;
+}
+
+.VPButton.brand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(232, 69, 122, 0.50);
+}
+
+.VPButton.alt {
+  border-radius: 999px !important;
+  border: 2px solid rgba(232, 69, 122, 0.35) !important;
+  transition: all 0.3s ease !important;
+}
+
+.VPButton.alt:hover {
+  border-color: var(--vp-c-brand) !important;
+  background: rgba(232, 69, 122, 0.06) !important;
+}
+
+/* ---------- 首页 Hero ---------- */
+.VPHero .name {
+  background: linear-gradient(135deg, #e8457a 0%, #c0366a 40%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+}
+
+.VPHero .text {
+  color: var(--vp-c-text-2) !important;
+  font-weight: 400 !important;
+}
+
+.VPHero .tagline {
+  color: var(--vp-c-text-2) !important;
+  font-size: 1.05rem !important;
+}
+
+/* ---------- Feature 卡片 ---------- */
+.VPFeature {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--card-shadow);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.VPFeature::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e8457a, #f8a4c8, #7c3aed);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.VPFeature:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--card-hover-shadow);
+  border-color: rgba(232, 69, 122, 0.35) !important;
+}
+
+.VPFeature:hover::before {
+  opacity: 1;
+}
+
+.VPFeature .icon {
+  font-size: 2rem !important;
+  margin-bottom: 8px !important;
+  transition: transform 0.35s ease;
+}
+
+.VPFeature:hover .icon {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+/* ---------- 文章卡片 ---------- */
+.post-card {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2) !important;
+  padding: 20px 24px !important;
+  margin: 18px 0 !important;
+  border-left: 4px solid var(--vp-c-brand) !important;
+  position: relative;
+}
+
+.post-card:hover {
+  transform: translateX(6px);
+  box-shadow: var(--card-hover-shadow);
+  border-left-color: var(--vp-c-accent) !important;
+}
+
+.post-card .tag {
+  background: linear-gradient(135deg, rgba(232, 69, 122, 0.15), rgba(124, 58, 237, 0.10)) !important;
+  border: 1px solid rgba(232, 69, 122, 0.2);
+  border-radius: 999px !important;
+  padding: 3px 12px !important;
+  font-size: 0.78em !important;
+  transition: all 0.25s;
+}
+
+.post-card .tag:hover {
+  background: linear-gradient(135deg, rgba(232, 69, 122, 0.25), rgba(124, 58, 237, 0.18)) !important;
+}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vp-c-bg-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e8457a, #7c3aed);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f06292, #a78bfa);
+}
+
+/* ---------- 代码块 ---------- */
+div[class*='language-'] {
+  border-radius: 12px !important;
+  border: 1px solid var(--card-border) !important;
+  box-shadow: var(--card-shadow);
+}
+
+/* ---------- 页脚 ---------- */
+.VPFooter {
+  border-top: 1px solid rgba(232, 69, 122, 0.12) !important;
+}
+
+/* ========================================
+   🌸 樱花飘落动画
+   ======================================== */
+@keyframes sakura-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(60px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sakura-sway {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: 30px; }
+}
+
+.sakura-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -40px;
+  font-size: 20px;
+  animation: sakura-fall linear infinite;
+  opacity: 0.65;
+  filter: blur(0.5px);
+}
+
+.sakura-petal:nth-child(1) { left: 5%;  animation-duration: 11s; animation-delay: 0s; font-size: 18px; }
+.sakura-petal:nth-child(2) { left: 15%; animation-duration: 13s; animation-delay: -2s; font-size: 22px; }
+.sakura-petal:nth-child(3) { left: 25%; animation-duration: 10s; animation-delay: -4s; font-size: 16px; }
+.sakura-petal:nth-child(4) { left: 35%; animation-duration: 14s; animation-delay: -1s; font-size: 24px; }
+.sakura-petal:nth-child(5) { left: 45%; animation-duration: 12s; animation-delay: -6s; font-size: 20px; }
+.sakura-petal:nth-child(6) { left: 55%; animation-duration: 15s; animation-delay: -3s; font-size: 19px; }
+.sakura-petal:nth-child(7) { left: 65%; animation-duration: 11s; animation-delay: -5s; font-size: 23px; }
+.sakura-petal:nth-child(8) { left: 75%; animation-duration: 13s; animation-delay: -7s; font-size: 17px; }
+.sakura-petal:nth-child(9) { left: 85%; animation-duration: 10s; animation-delay: -9s; font-size: 21px; }
+.sakura-petal:nth-child(10){ left: 92%; animation-duration: 14s; animation-delay: -8s; font-size: 18px; }
+
+.sakura-petal:nth-child(2n)  { animation-name: sakura-fall, sakura-sway; animation-timing-function: linear, ease-in-out; }
+.sakura-petal:nth-child(3n)  { animation-name: sakura-fall, sakura-sway; animation-timing-function: linear, ease-in-out; animation-duration: 12s, 2.5s; }
+.sakura-petal:nth-child(5n)  { animation-name: sakura-fall, sakura-sway; animation-timing-function: linear, ease-in-out; animation-duration: 13s, 3s; }
+
+/* ========================================
+   🎀 可爱装饰
+   ======================================== */
+
+/* 标题前面的装饰 */
+h1 {
+  position: relative;
+}
+
+h1::before {
+  content: '🌸 ';
+  font-size: 0.8em;
+}
+
+h2::before {
+  content: '💮 ';
+  font-size: 0.8em;
+}
+
+/* 表格美化 */
+table {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+thead {
+  background: linear-gradient(135deg, rgba(232, 69, 122, 0.12), rgba(124, 58, 237, 0.08)) !important;
+}
+
+/* 引用块 */
+blockquote {
+  border-left: 4px solid var(--vp-c-brand) !important;
+  background: var(--card-bg) !important;
+  border-radius: 0 12px 12px 0 !important;
+  padding: 14px 20px !important;
+}
+
+/* inline code */
+:not(pre) > code {
+  background: linear-gradient(135deg, rgba(232, 69, 122, 0.10), rgba(124, 58, 237, 0.06)) !important;
+  border-radius: 6px !important;
+  padding: 2px 8px !important;
+  color: var(--vp-c-brand) !important;
+}
+
+/* kbd 快捷键样式 */
+kbd {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 0 var(--card-border);
+}
+
+/* ========================================
+   📱 响应式微调
+   ======================================== */
+@media (max-width: 768px) {
+  .VPFeature:hover {
+    transform: translateY(-3px);
+  }
+
+  .post-card:hover {
+    transform: none;
+  }
+}
