@@ -5,6 +5,7 @@ export default defineConfig({
   description: 'CTF Writeups · 漏洞研究 · 安全开发 · AI+安全',
   lang: 'zh-CN',
   lastUpdated: true,
+  base: '/my-blog/',
   cleanUrls: true,
 
   head: [
@@ -49,7 +50,7 @@ export default defineConfig({
     },
 
     editLink: {
-      pattern: 'https://github.com/yourname/my-blog/edit/main/docs/:path',
+      pattern: 'https://github.com/suang-promax/my-blog/edit/main/docs/:path',
       text: '在 GitHub 上编辑此页',
     },
 
